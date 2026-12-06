@@ -2,7 +2,7 @@
 
 The editable Unity scene is the handoff. A `.assetBundle` is a generated output for one platform; it is not a substitute for the scene if the level needs to be edited or rebuilt for other platforms.
 
-The repository includes three saved examples in `Assets/LevelMaker/UserLevels/Published`. Put reviewed tester scenes in that folder so collaborators can open them from Level Maker and build bundles from the shared source.
+The repository includes 38 editable converted-scene copies and their conversion receipts in `Assets/LevelMaker/UserLevels/Converted`, plus three saved examples in `Assets/LevelMaker/UserLevels/Published`. Put reviewed tester scenes in `Published` so collaborators can open them from Level Maker and build bundles from the shared source. The catalogued converted source scenes are also available under `Assets/LevelMaker/ConvertedLevels`.
 
 ## Before testing
 
