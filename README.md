@@ -25,6 +25,8 @@ Open the **Export** tab, choose **Windows**, and build the scene bundle. Exports
 
 For collaboration, treat the saved `.unity` scene as the source of truth. AssetBundles are platform-specific build outputs, so keep the scene and its dependencies in source control and rebuild bundles for each target when needed. See [Tester scene handoff](docs/TESTER_SCENE_HANDOFF.md) for what testers should send.
 
+Three saved level scenes are included under `Assets/LevelMaker/UserLevels/Published` as starting examples. Tester-ready scenes can be added there without tracking local recovery or staging data.
+
 The editor shows progress while it opens, copies, saves, prepares and exports levels. Unity 5.6 may still log legacy lighting or scene cleanup warnings for original content.
 
 ## Project contents
