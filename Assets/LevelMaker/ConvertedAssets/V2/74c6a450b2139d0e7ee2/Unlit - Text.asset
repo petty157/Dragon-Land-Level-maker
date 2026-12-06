@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!48 &4800000
+Shader:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_Name: Unlit - Text
+  m_Script: "Shader \"Unlit/Text\" {\nProperties {\n _MainTex (\"Alpha (A)\", 2D) = \"white\" { }\n}\nSubShader { \n LOD 200\n Tags { \"QUEUE\"=\"Transparent\" \"IGNOREPROJECTOR\"=\"true\" \"RenderType\"=\"Transparent\" }\n Pass {\n  Tags { \"QUEUE\"=\"Transparent\" \"IGNOREPROJECTOR\"=\"true\" \"RenderType\"=\"Transparent\" }\n  ZWrite Off\n  Cull Off\n  Blend SrcAlpha OneMinusSrcAlpha\n  Offset -1, -1\n  GpuProgramID 30480\nProgram \"vp\" {\nSubProgram \"gles \" {\nGpuProgramIndex 0\n}\n}\nProgram \"fp\" {\nSubProgram \"gles \" {\nGpuProgramIndex 1\n}\n}\n }\n}\nSubShader { \n Tags { \"QUEUE\"=\"Transparent\" \"IGNOREPROJECTOR\"=\"true\" \"RenderType\"=\"Transparent\" }\n Pass {\n  Tags { \"QUEUE\"=\"Transparent\" \"IGNOREPROJECTOR\"=\"true\" \"RenderType\"=\"Transparent\" }\n  ZTest Always\n  ZWrite Off\n  Cull Off\n  Blend SrcAlpha OneMinusSrcAlpha\n  GpuProgramID 70832\nProgram \"vp\" {\nSubProgram \"gles \" {\nGpuProgramIndex 2\n}\n}\nProgram \"fp\" {\nSubProgram \"gles \" {\nGpuProgramIndex 1\n}\n}\n }\n}\n}"
+  m_PathName:
+  decompressedSize: 1776
+  m_SubProgramBlob: f316030000001c000000f0020000b8060000380000000c030000ac030000a6c8020c05000000010400040100ff2cb70200002376657273696f6e203130300a0a236966646566205645525445580a6174747269627574652076656334205f676c65735665727465783b1c00025f436f6c6f721b0003f2374d756c7469546578436f6f7264303b0a756e69666f726d206869676870206d61743420676c73746174655f6d61747269785f6d76703b0a76617279696e67206d656469756d70510096786c765f434f4c4f52200002470041766563321e00f015544558434f4f5244303b0a766f6964206d61696e2028290a7b0a2020676c5f506f736974f4003e3d2028760028202aea0046293b0a20720029203dea001a206e002f203ded0001f4002e78793b0a7d0a0a0a23656e646966640185465241474d454e540b01ff0373616d706c65723244205f4d61696e546578000142094b0050636f6c5f31c800010900662e78797a203d6000001000001d00336c6f77300080746d707661725f321600040c00e4203d207465787475726532442028bc001a2c890016296500107777010664003577202a4b00422e77293ba301d446726167446174615b305d203da70007450123000dc4022e0100010004f0020c20002f7403f0028d0a2700024f00030d02365f5354f001069201050d021f300e02220ddb012c313b24020ff4010476636c616d7020280901b72c20302e302c20312e30292b003931203d420007da0003590017332e0011331e0239312e301400029702078f0104990206fd000666001f319703012f282899030328202a6001692e787929202b1200157a92020f35040e04af001f29ee03240fde014a0fe9030b1430510106a2030fd303102f2e77ad03140fac03150f0100050b3800500000000000
+  m_Dependencies: []
+  m_ShaderIsBaked: 1
+  errors: []
+  m_DefaultTextures: {}
+  m_CompileInfo:
+    m_Snippets: {}
+    m_MeshComponentsFromSnippets: 0
+    m_HasSurfaceShaders: 0
+    m_HasFixedFunctionShaders: 0

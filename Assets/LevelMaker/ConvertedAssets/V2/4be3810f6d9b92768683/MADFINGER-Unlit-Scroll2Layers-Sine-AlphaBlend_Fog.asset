@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!48 &4800000
+Shader:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_Name: MADFINGER-Unlit-Scroll2Layers-Sine-AlphaBlend_Fog
+  m_Script: "Shader \"MADFINGER/Environment/Scroll 2 Layers Sine AlphaBlended Fog\" {\nProperties {\n _MainTex (\"Base layer (RGB)\", 2D) = \"white\" { }\n _DetailTex (\"2nd layer (RGB)\", 2D) = \"white\" { }\n _ScrollX (\"Base layer Scroll speed X\", Float) = 1\n _ScrollY (\"Base layer Scroll speed Y\", Float) = 0\n _Scroll2X (\"2nd layer Scroll speed X\", Float) = 1\n _Scroll2Y (\"2nd layer Scroll speed Y\", Float) = 0\n _SineAmplX (\"Base layer sine amplitude X\", Float) = 0.5\n _SineAmplY (\"Base layer sine amplitude Y\", Float) = 0.5\n _SineFreqX (\"Base layer sine freq X\", Float) = 10\n _SineFreqY (\"Base layer sine freq Y\", Float) = 10\n _SineAmplX2 (\"2nd layer sine amplitude X\", Float) = 0.5\n _SineAmplY2 (\"2nd layer sine amplitude Y\", Float) = 0.5\n _SineFreqX2 (\"2nd layer sine freq X\", Float) = 10\n _SineFreqY2 (\"2nd layer sine freq Y\", Float) = 10\n _Color (\"Color\", Color) = (1,1,1,1)\n _FogColor (\"FogColor\", Color) = (1,1,1,1)\n _MMultiplier (\"Layer Multiplier\", Float) = 2\n}\nSubShader { \n LOD 300\n Tags { \"QUEUE\"=\"Transparent\" \"IGNOREPROJECTOR\"=\"true\" \"RenderType\"=\"Transparent\" }\n Pass {\n  Tags { \"QUEUE\"=\"Transparent\" \"IGNOREPROJECTOR\"=\"true\" \"RenderType\"=\"Transparent\" }\n  ZWrite Off\n  Cull Off\n  Blend SrcAlpha OneMinusSrcAlpha\n  GpuProgramID 45769\nProgram \"vp\" {\nSubProgram \"gles \" {\nGpuProgramIndex 0\n}\n}\nProgram \"fp\" {\nSubProgram \"gles \" {\nGpuProgramIndex 1\n}\n}\n }\n}\nFallback \"Mobile/Particles/Additive\"\n}"
+  m_PathName:
+  decompressedSize: 2196
+  m_SubProgramBlob: fa0b020000005c000000380800001400000048000000a6c8020c05000100fc05010000000c0000004c494748544d41505f4f464620000c0100044800130204000f480005ff2cf00700002376657273696f6e203130300a0a236966646566205645525445580a6174747269627574652076656334205f676c65735665727465783b1c00025f436f6c6f721b0003f30e4d756c7469546578436f6f7264303b0a756e69666f726d20686967687028004c54696d651a00ff086d61743420676c73746174655f6d61747269785f6d7670410003af4d61696e5465785f53542000036f44657461696c220003ef666c6f6174205f5363726f6c6c581e000a1f591e000a1f323d000b1f323e0005114d23015f706c6965724100058f696e65416d706c5820000c1f592000085f467265715820000c1f5980000d1f3281000d1f3282000d0f21000d2f5932c201030362027876617279696e671b00d6786c765f544558434f4f52443022003f6c6f77210000f804313b0a766f6964206d61696e2028290a7b0a204c00b7746d707661725f313b0a20410003160028323b2d001432170010331700040c00472e78203d4c020719003779203d470205190030312e781a003f2828282e0300001c00182ade02692e787929202b1200207a77120074667261637428286e0022202a55030030002f2929b80003173486001834b8002932581a0007b9001a32ba002f7a77ba000d08780304bc000914000fbe00011e34be00062d01007200070e00d12b202873696e280a2020202028350027202a6e0277290a202029202ac2023a292e785200197952001f7952000c1d5952001d595200197a52001f7aa4000d1e32a5001d325400197754001f77a6000d0e54001c5954001132bc01087d0423202a670301390005d70501350080676c5f506f73697430063e3d2028980528202a260601340009990329203d5d0309940327203d6303a47d0a0a0a23656e646966940685465241474d454e5418049573616d706c6572324409031f3b1c00010569020f3704430d20041831b201015e01b47465787475726532442028aa001a2c7900011503282a20290005b7000c2b00307a77292c00099800049d01b946726167446174615b305d6a01074e011f0d380803500000000000
+  m_Dependencies:
+  - {fileID: 4800000, guid: 31fa06fc4c9139c2dc352949c75a876f, type: 2}
+  m_ShaderIsBaked: 1
+  errors: []
+  m_DefaultTextures: {}
+  m_CompileInfo:
+    m_Snippets: {}
+    m_MeshComponentsFromSnippets: 0
+    m_HasSurfaceShaders: 0
+    m_HasFixedFunctionShaders: 0

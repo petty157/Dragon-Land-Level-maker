@@ -1,0 +1,154 @@
+using System.Collections.Generic;
+using SocialPoint.Base;
+using UnityEngine;
+
+namespace SocialPoint.Locale
+{
+	public class Localization
+	{
+		public const string EnglishIdentifier = "en";
+
+		public const string SpanishIdentifier = "es";
+
+		public const string GermanIdentifier = "de";
+
+		public const string FrenchIdentifier = "fr";
+
+		public const string TurkishIdentifier = "tr";
+
+		public const string ItalianIdentifier = "it";
+
+		public const string PortugueseIdentifier = "pt";
+
+		public const string RussianIdentifier = "ru";
+
+		public const string JapaneseIdentifier = "ja";
+
+		public const string KoreanIdentifier = "ko";
+
+		public const string BrasilianIdentifier = "br";
+
+		public const string GalicianIdentifier = "gl";
+
+		public const string BasqueIdentifier = "eu";
+
+		public const string CatalanIdentifier = "ca";
+
+		public const string SimplifiedChineseIdentifier = "zh";
+
+		public const string TraditionalChineseIdentifier = "zh_Hant";
+
+		private const string DefaultFormat = "{0}<{1}>";
+
+		private static Localization _defaultLocalization;
+
+		public Localization Fallback;
+
+		private readonly Dictionary<string, string> _strings = new Dictionary<string, string>();
+
+		public bool Debug;
+
+		private string _language = string.Empty;
+
+		public static Localization Default
+		{
+			get
+			{
+				if (_defaultLocalization == null)
+				{
+					_defaultLocalization = new Localization();
+				}
+				return _defaultLocalization;
+			}
+		}
+
+		public Dictionary<string, string> Strings
+		{
+			get
+			{
+				return _strings;
+			}
+		}
+
+		public string Language
+		{
+			get
+			{
+				return _language;
+			}
+			set
+			{
+				_language = value;
+			}
+		}
+
+		public Localization()
+		{
+			Debug = UnityEngine.Debug.isDebugBuild;
+		}
+
+		public string Get(string key, string defaultString = null)
+		{
+			string value;
+			if (_strings.TryGetValue(key, out value))
+			{
+				return value;
+			}
+			if (Fallback != null && Fallback.ContainsKey(key))
+			{
+				return Fallback.Get(key);
+			}
+			return string.IsNullOrEmpty(defaultString) ? GetDefault(defaultString, key) : defaultString;
+		}
+
+		public string Get(Error err, string defaultString = null)
+		{
+			if (!string.IsNullOrEmpty(err.ClientLocalize) && ContainsKey(err.ClientLocalize))
+			{
+				return Get(err.ClientLocalize, err.ClientMsg);
+			}
+			if (!Debug && !string.IsNullOrEmpty(err.ClientMsg))
+			{
+				return err.ClientMsg;
+			}
+			return GetDefault(defaultString, err.ClientLocalize);
+		}
+
+		private string GetDefault(string defaultString, string key = null)
+		{
+			if (Debug && !string.IsNullOrEmpty(key))
+			{
+				return string.Format("{0}<{1}>", Language, key);
+			}
+			return defaultString;
+		}
+
+		public void Clear()
+		{
+			_strings.Clear();
+		}
+
+		public bool ContainsKey(string key)
+		{
+			return _strings.ContainsKey(key);
+		}
+
+		public void Set(string key, string value)
+		{
+			_strings[key] = value;
+		}
+
+		public void Add(Localization other)
+		{
+			foreach (KeyValuePair<string, string> @string in other._strings)
+			{
+				Set(@string.Key, @string.Value);
+			}
+		}
+
+		public override string ToString()
+		{
+			return base.ToString() + string.Format(" ({0} elements)", _strings.Count);
+		}
+	}
+}

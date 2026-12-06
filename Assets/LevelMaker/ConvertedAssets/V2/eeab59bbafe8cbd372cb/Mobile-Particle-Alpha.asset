@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!48 &4800000
+Shader:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_Name: Mobile-Particle-Alpha
+  m_Script: "Shader \"Mobile/Particles/Alpha Blended\" {\nProperties {\n _MainTex (\"Particle Texture\", 2D) = \"white\" { }\n}\nSubShader { \n Tags { \"QUEUE\"=\"Transparent\" \"IGNOREPROJECTOR\"=\"true\" \"RenderType\"=\"Transparent\" }\n Pass {\n  Tags { \"QUEUE\"=\"Transparent\" \"IGNOREPROJECTOR\"=\"true\" \"RenderType\"=\"Transparent\" }\n  ZWrite Off\n  Cull Off\n  Blend SrcAlpha OneMinusSrcAlpha\n  GpuProgramID 48638\nProgram \"vp\" {\nSubProgram \"gles \" {\n\"!!GLES\n#version 100\n\n#ifdef VERTEX\nattribute vec4 _glesVertex;\nattribute vec4 _glesColor;\nattribute vec4 _glesMultiTexCoord0;\nuniform highp mat4 glstate_matrix_mvp;\nuniform highp vec4 _MainTex_ST;\nvarying lowp vec4 xlv_COLOR0;\nvarying highp vec2 xlv_TEXCOORD0;\nvoid main ()\n{\n  lowp vec4 tmpvar_1;\n  mediump vec4 tmpvar_2;\n  tmpvar_2 = clamp (_glesColor, 0.0, 1.0);\n  tmpvar_1 = tmpvar_2;\n  highp vec4 tmpvar_3;\n  tmpvar_3.w = 1.0;\n  tmpvar_3.xyz = _glesVertex.xyz;\n  xlv_COLOR0 = tmpvar_1;\n  xlv_TEXCOORD0 = ((_glesMultiTexCoord0.xy * _MainTex_ST.xy) + _MainTex_ST.zw);\n  gl_Position = (glstate_matrix_mvp * tmpvar_3);\n}\n\n\n#endif\n#ifdef FRAGMENT\nuniform sampler2D _MainTex;\nvarying lowp vec4 xlv_COLOR0;\nvarying highp vec2 xlv_TEXCOORD0;\nvoid main ()\n{\n  lowp vec4 tmpvar_1;\n  tmpvar_1 = (texture2D (_MainTex, xlv_TEXCOORD0) * xlv_COLOR0);\n  gl_FragData[0] = tmpvar_1;\n}\n\n\n#endif\n\"\n}\nSubProgram \"gles \" {\nKeywords { \"FOG_LINEAR\" }\n\"!!GLES\n#version 100\n\n#ifdef VERTEX\nattribute vec4 _glesVertex;\nattribute vec4 _glesColor;\nattribute vec4 _glesMultiTexCoord0;\nuniform highp mat4 glstate_matrix_mvp;\nuniform highp mat4 glstate_matrix_modelview0;\nuniform highp vec4 unity_FogParams;\nuniform highp vec4 _MainTex_ST;\nvarying lowp vec4 xlv_COLOR0;\nvarying highp vec2 xlv_TEXCOORD0;\nvarying lowp float xlv_TEXCOORD1;\nvoid main ()\n{\n  highp vec3 tmpvar_1;\n  tmpvar_1 = _glesVertex.xyz;\n  highp vec4 tmpvar_2;\n  tmpvar_2.w = 1.0;\n  tmpvar_2.xyz = tmpvar_1;\n  highp vec3 tmpvar_3;\n  tmpvar_3 = (glstate_matrix_modelview0 * tmpvar_2).xyz;\n  lowp vec4 tmpvar_4;\n  mediump vec4 tmpvar_5;\n  tmpvar_5 = clamp (_glesColor, 0.0, 1.0);\n  tmpvar_4 = tmpvar_5;\n  lowp float tmpvar_6;\n  highp float tmpvar_7;\n  tmpvar_7 = clamp (((\n    sqrt(dot (tmpvar_3, tmpvar_3))\n   * unity_FogParams.z) + unity_FogParams.w), 0.0, 1.0);\n  tmpvar_6 = tmpvar_7;\n  highp vec4 tmpvar_8;\n  tmpvar_8.w = 1.0;\n  tmpvar_8.xyz = tmpvar_1;\n  xlv_COLOR0 = tmpvar_4;\n  xlv_TEXCOORD0 = ((_glesMultiTexCoord0.xy * _MainTex_ST.xy) + _MainTex_ST.zw);\n  xlv_TEXCOORD1 = tmpvar_6;\n  gl_Position = (glstate_matrix_mvp * tmpvar_8);\n}\n\n\n#endif\n#ifdef FRAGMENT\nuniform lowp vec4 unity_FogColor;\nuniform sampler2D _MainTex;\nvarying lowp vec4 xlv_COLOR0;\nvarying highp vec2 xlv_TEXCOORD0;\nvarying lowp float xlv_TEXCOORD1;\nvoid main ()\n{\n  lowp vec4 col_1;\n  col_1 = (texture2D (_MainTex, xlv_TEXCOORD0) * xlv_COLOR0);\n  col_1.xyz = mix (unity_FogColor.xyz, col_1.xyz, vec3(xlv_TEXCOORD1));\n  gl_FragData[0] = col_1;\n}\n\n\n#endif\n\"\n}\n}\nProgram \"fp\" {\nSubProgram \"gles \" {\n\"!!GLES\"\n}\nSubProgram \"gles \" {\nKeywords { \"FOG_LINEAR\" }\n\"!!GLES\"\n}\n}\n }\n}\n}"
+  m_PathName:
+  decompressedSize: 0
+  m_SubProgramBlob:
+  m_Dependencies: []
+  m_ShaderIsBaked: 1
+  errors: []
+  m_DefaultTextures: {}
+  m_CompileInfo:
+    m_Snippets: {}
+    m_MeshComponentsFromSnippets: 0
+    m_HasSurfaceShaders: 0
+    m_HasFixedFunctionShaders: 0

@@ -1,0 +1,18 @@
+public enum GAMEPLAY_ITEM
+{
+	COIN = 0,
+	GEM = 1,
+	BLUE_CRYSTAL = 2,
+	RED_CRYSTAL = 3,
+	LIVE = 4,
+	KEY = 5,
+	POTION = 6,
+	BOOSTER_COLLECT = 7,
+	BOOSTER_USE = 8,
+	ENEMY_TIER_1 = 9,
+	ENEMY_TIER_2 = 10,
+	BIG_DADDY = 11,
+	BOSS = 12,
+	BOX = 13,
+	COUNT = 14
+}

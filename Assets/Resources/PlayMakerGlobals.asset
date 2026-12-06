@@ -1,0 +1,290 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 42938266, guid: daca89c25bd1813ceecbbbb8555342a7, type: 3}
+  m_Name: PlayMakerGlobals
+  m_EditorClassIdentifier:
+  variables:
+    floatVariables:
+    - useVariable: 1
+      name: BossBodyMovementImpulseTime
+      tooltip:
+      showInInspector: 0
+      networkSync: 0
+      value: 0.1
+    - useVariable: 1
+      name: BosssBodySpeed
+      tooltip:
+      showInInspector: 0
+      networkSync: 0
+      value: 6
+    - useVariable: 1
+      name: Float_Generic_01
+      tooltip:
+      showInInspector: 0
+      networkSync: 0
+      value: 0
+    - useVariable: 1
+      name: Float_Generic_02
+      tooltip:
+      showInInspector: 0
+      networkSync: 0
+      value: 0
+    - useVariable: 1
+      name: Float_Generic_03
+      tooltip:
+      showInInspector: 0
+      networkSync: 0
+      value: 0
+    - useVariable: 1
+      name: _bossBodyFollowSpeed
+      tooltip:
+      showInInspector: 0
+      networkSync: 0
+      value: 0.5
+    - useVariable: 1
+      name: _bossElementsMaxDistance
+      tooltip:
+      showInInspector: 0
+      networkSync: 0
+      value: 2.5
+    - useVariable: 1
+      name: _expansiveWaveSpeed
+      tooltip:
+      showInInspector: 0
+      networkSync: 0
+      value: 15
+    intVariables:
+    - useVariable: 1
+      name: Int_Generic_01
+      tooltip:
+      showInInspector: 0
+      networkSync: 0
+      value: 0
+    - useVariable: 1
+      name: Int_Generic_02
+      tooltip:
+      showInInspector: 0
+      networkSync: 0
+      value: 0
+    - useVariable: 1
+      name: Int_Generic_03
+      tooltip:
+      showInInspector: 0
+      networkSync: 0
+      value: 0
+    boolVariables:
+    - useVariable: 1
+      name: Bool_Generic_01
+      tooltip:
+      showInInspector: 0
+      networkSync: 0
+      value: 0
+    - useVariable: 1
+      name: Bool_Generic_02
+      tooltip:
+      showInInspector: 0
+      networkSync: 0
+      value: 0
+    - useVariable: 1
+      name: Bool_Generic_03
+      tooltip:
+      showInInspector: 0
+      networkSync: 0
+      value: 0
+    stringVariables:
+    - useVariable: 1
+      name: String_generic_01
+      tooltip:
+      showInInspector: 0
+      networkSync: 0
+      value:
+    vector2Variables: []
+    vector3Variables:
+    - useVariable: 1
+      name: V3_selectedNode
+      tooltip:
+      showInInspector: 0
+      networkSync: 0
+      value: {x: 0, y: 0, z: 0}
+    - useVariable: 1
+      name: V3_selectedNode_LOW
+      tooltip:
+      showInInspector: 0
+      networkSync: 0
+      value: {x: 0, y: 0, z: 0}
+    - useVariable: 1
+      name: _centerPosition
+      tooltip:
+      showInInspector: 0
+      networkSync: 0
+      value: {x: 0, y: 0, z: 0}
+    - useVariable: 1
+      name: _expansivewaveStartPosition
+      tooltip:
+      showInInspector: 0
+      networkSync: 0
+      value: {x: 0, y: 0, z: 0}
+    - useVariable: 1
+      name: _jumpStartPosition
+      tooltip:
+      showInInspector: 0
+      networkSync: 0
+      value: {x: 0, y: 0, z: 0}
+    - useVariable: 1
+      name: _playerPosition
+      tooltip:
+      showInInspector: 0
+      networkSync: 0
+      value: {x: 0, y: 0, z: 0}
+    - useVariable: 1
+      name: v3_Generic_01
+      tooltip:
+      showInInspector: 0
+      networkSync: 0
+      value: {x: 0, y: 0, z: 0}
+    - useVariable: 1
+      name: v3_Generic_02
+      tooltip:
+      showInInspector: 0
+      networkSync: 0
+      value: {x: 0, y: 0, z: 0}
+    - useVariable: 1
+      name: v3_Generic_03
+      tooltip:
+      showInInspector: 0
+      networkSync: 0
+      value: {x: 0, y: 0, z: 0}
+    colorVariables: []
+    rectVariables: []
+    quaternionVariables: []
+    gameObjectVariables:
+    - useVariable: 1
+      name: GameObject_Generic_01
+      tooltip:
+      showInInspector: 0
+      networkSync: 0
+      value: {fileID: 0}
+    - useVariable: 1
+      name: GameObject_Generic_02
+      tooltip:
+      showInInspector: 0
+      networkSync: 0
+      value: {fileID: 0}
+    - useVariable: 1
+      name: GameObject_Generic_03
+      tooltip:
+      showInInspector: 0
+      networkSync: 0
+      value: {fileID: 0}
+    - useVariable: 1
+      name: Player
+      tooltip:
+      showInInspector: 0
+      networkSync: 0
+      value: {fileID: 0}
+    - useVariable: 1
+      name: WormSpawnpointList
+      tooltip:
+      showInInspector: 0
+      networkSync: 0
+      value: {fileID: 0}
+    - useVariable: 1
+      name: _obj_selectedNode
+      tooltip:
+      showInInspector: 0
+      networkSync: 0
+      value: {fileID: 0}
+    - useVariable: 1
+      name: _obj_selectedNodeOffset
+      tooltip:
+      showInInspector: 0
+      networkSync: 0
+      value: {fileID: 0}
+    objectVariables:
+    - useVariable: 1
+      name: Obj_generic_01
+      tooltip:
+      showInInspector: 0
+      networkSync: 0
+      typeName: UnityEngine.Object
+      value: {fileID: 0}
+    - useVariable: 1
+      name: Obj_generic_02
+      tooltip:
+      showInInspector: 0
+      networkSync: 0
+      typeName: UnityEngine.Object
+      value: {fileID: 0}
+    - useVariable: 1
+      name: Obj_generic_03
+      tooltip:
+      showInInspector: 0
+      networkSync: 0
+      typeName: UnityEngine.Object
+      value: {fileID: 0}
+    materialVariables: []
+    textureVariables: []
+    arrayVariables:
+    - useVariable: 1
+      name: Array_generic_01
+      tooltip:
+      showInInspector: 0
+      networkSync: 0
+      type: 0
+      objectTypeName: UnityEngine.Object
+      floatValues: []
+      intValues:
+      boolValues:
+      stringValues: []
+      vector4Values: []
+      objectReferences: []
+    enumVariables: []
+    categories:
+    - 
+    variableCategoryIDs: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  events:
+  - Entered
+  - Step_2
+  - Boss_Start
+  - Step_3
+  - Step_4
+  - Step_Death
+  - HP_0
+  - HP_25
+  - HP_50
+  - HP_75
+  - PlayerExitsUfoArea
+  - PlayerInUfoArea
+  - BossReceivedHit
+  - Boss_StartPhase_2
+  - FINISHED
+  - TRIGGER ENTER
+  - InsideUfo
+  - ExitUfo
+  - Out
+  - _sameTarget
+  - 0_Hits
+  - 1_Hits
+  - 2_Hits
+  - 3_Hits
+  - 4_Hits
+  - Boss_DeadPhase
+  - Boss_EndPhase_1
+  - Boss_StartPhase_1
+  - Boss_StartPhase_3
+  - Boss_StartPhase_4
+  - NOTSpawnSand
+  - SpawnSand
+  - BossBodyMove
+  - BossBodyResetLocations
+  - _wormArrived
+  - BossShakeHead
+  - FollowPlayer

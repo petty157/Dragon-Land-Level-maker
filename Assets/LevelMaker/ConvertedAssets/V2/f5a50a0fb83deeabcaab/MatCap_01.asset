@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!48 &4800000
+Shader:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_Name: MatCap_01
+  m_Script: "Shader \"MatCap/Vertex/Textured Multiply_Rim_Bumped\" {\nProperties {\n _MainTex (\"Diffuse (RGB)\", 2D) = \"white\" { }\n _NormalTex (\"Normal (RGB)\", 2D) = \"white\" { }\n _MatCap (\"MatCap (RGB)\", 2D) = \"white\" { }\n _Color (\"Color\", Color) = (1,1,1,1)\n _MatCapBlendFactor (\"MatCap Blend Factor\", Float) = 1\n _MatRim (\"RimTex (RGB)\", 2D) = \"white\" { }\n _RimPower (\"RimPower\", Float) = 1\n _RimColor (\"Rim Color\", Color) = (1,1,1,1)\n _Color (\"Color\", Color) = (1,1,1,1)\n}\nSubShader { \n Tags { \"RenderType\"=\"Opaque\" }\n Pass {\n  Tags { \"LIGHTMODE\"=\"Always\" \"RenderType\"=\"Opaque\" }\n  GpuProgramID 270\nProgram \"vp\" {\nSubProgram \"gles \" {\n\"!!GLES\n#version 100\n\n#ifdef VERTEX\nattribute vec4 _glesTANGENT;\nattribute vec4 _glesVertex;\nattribute vec3 _glesNormal;\nattribute vec4 _glesMultiTexCoord0;\nuniform highp mat4 glstate_matrix_mvp;\nuniform highp mat4 glstate_matrix_invtrans_modelview0;\nuniform highp vec4 _MainTex_ST;\nuniform highp vec4 _NormalTex_ST;\nvarying highp vec2 xlv_TEXCOORD0;\nvarying highp vec2 xlv_TEXCOORD1;\nvarying highp vec3 xlv_TEXCOORD2;\nvarying highp vec3 xlv_TEXCOORD3;\nvoid main ()\n{\n  highp vec3 tmpvar_1;\n  tmpvar_1 = normalize(_glesNormal);\n  highp vec3 tmpvar_2;\n  tmpvar_2 = normalize(_glesTANGENT.xyz);\n  highp vec3 tmpvar_3;\n  highp vec3 tmpvar_4;\n  highp vec3 tmpvar_5;\n  tmpvar_3 = _glesTANGENT.xyz;\n  tmpvar_4 = (((tmpvar_1.yzx * tmpvar_2.zxy) - (tmpvar_1.zxy * tmpvar_2.yzx)) * _glesTANGENT.w);\n  tmpvar_5 = _glesNormal;\n  highp mat3 tmpvar_6;\n  tmpvar_6[0].x = tmpvar_3.x;\n  tmpvar_6[0].y = tmpvar_4.x;\n  tmpvar_6[0].z = tmpvar_5.x;\n  tmpvar_6[1].x = tmpvar_3.y;\n  tmpvar_6[1].y = tmpvar_4.y;\n  tmpvar_6[1].z = tmpvar_5.y;\n  tmpvar_6[2].x = tmpvar_3.z;\n  tmpvar_6[2].y = tmpvar_4.z;\n  tmpvar_6[2].z = tmpvar_5.z;\n  highp vec4 v_7;\n  v_7.x = glstate_matrix_invtrans_modelview0[0].x;\n  v_7.y = glstate_matrix_invtrans_modelview0[1].x;\n  v_7.z = glstate_matrix_invtrans_modelview0[2].x;\n  v_7.w = glstate_matrix_invtrans_modelview0[3].x;\n  highp vec4 v_8;\n  v_8.x = glstate_matrix_invtrans_modelview0[0].y;\n  v_8.y = glstate_matrix_invtrans_modelview0[1].y;\n  v_8.z = glstate_matrix_invtrans_modelview0[2].y;\n  v_8.w = glstate_matrix_invtrans_modelview0[3].y;\n  gl_Position = (glstate_matrix_mvp * _glesVertex);\n  xlv_TEXCOORD0 = ((_glesMultiTexCoord0.xy * _MainTex_ST.xy) + _MainTex_ST.zw);\n  xlv_TEXCOORD1 = ((_glesMultiTexCoord0.xy * _NormalTex_ST.xy) + _NormalTex_ST.zw);\n  xlv_TEXCOORD2 = (tmpvar_6 * v_7.xyz);\n  xlv_TEXCOORD3 = (tmpvar_6 * v_8.xyz);\n}\n\n\n#endif\n#ifdef FRAGMENT\nuniform sampler2D _MainTex;\nuniform sampler2D _NormalTex;\nuniform sampler2D _MatCap;\nuniform sampler2D _MatRim;\nuniform highp float _RimPower;\nuniform lowp float _MatCapBlendFactor;\nuniform lowp vec4 _RimColor;\nvarying highp vec2 xlv_TEXCOORD0;\nvarying highp vec2 xlv_TEXCOORD1;\nvarying highp vec3 xlv_TEXCOORD2;\nvarying highp vec3 xlv_TEXCOORD3;\nvoid main ()\n{\n  lowp vec4 tmpvar_1;\n  highp vec4 mc_2;\n  lowp vec2 capCoord_3;\n  lowp vec3 tmpvar_4;\n  tmpvar_4 = ((texture2D (_NormalTex, xlv_TEXCOORD1).xyz * 2.0) - 1.0);\n  highp vec2 tmpvar_5;\n  tmpvar_5.x = dot (xlv_TEXCOORD2, tmpvar_4);\n  tmpvar_5.y = dot (xlv_TEXCOORD3, tmpvar_4);\n  capCoord_3 = tmpvar_5;\n  lowp vec4 tmpvar_6;\n  tmpvar_6 = (texture2D (_MatCap, ((capCoord_3 * 0.5) + 0.5)) * _MatCapBlendFactor);\n  mc_2 = tmpvar_6;\n  tmpvar_1 = (((texture2D (_MainTex, xlv_TEXCOORD0) * mc_2) * 2.0) + ((texture2D (_MatRim, \n    ((capCoord_3 * 0.5) + 0.5)\n  ) * _RimColor) * _RimPower));\n  gl_FragData[0] = tmpvar_1;\n}\n\n\n#endif\n\"\n}\n}\nProgram \"fp\" {\nSubProgram \"gles \" {\n\"!!GLES\"\n}\n}\n }\n}\nFallback \"VertexLit\"\n}"
+  m_PathName:
+  decompressedSize: 0
+  m_SubProgramBlob:
+  m_Dependencies:
+  - {fileID: 6, guid: 0000000000000000f000000000000000, type: 0}
+  m_ShaderIsBaked: 1
+  errors: []
+  m_DefaultTextures: {}
+  m_CompileInfo:
+    m_Snippets: {}
+    m_MeshComponentsFromSnippets: 0
+    m_HasSurfaceShaders: 0
+    m_HasFixedFunctionShaders: 0

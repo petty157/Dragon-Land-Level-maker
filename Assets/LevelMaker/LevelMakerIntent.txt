@@ -1,0 +1,20 @@
+Dragon Land Level Maker — product goal
+
+WHAT IT IS
+- Community tool to author/play native .unity challenge levels
+- Must LOOK like the private DragonLandClient when you press Play
+- Offline: no external server (5192), no login, no CDN for edit/play loop
+
+WHAT IT IS NOT
+- Not the full private client
+- Not nodemap / campaign graph editor
+- Not a Diffuse/pink fallback viewer
+
+SOURCE OF TRUTH (baked in this project)
+- UserLevels scenes + mode names (chg_ / epN_adv_ / mp_)
+- Assets/Shader/*.shader PC sources (same as client)
+- Resources/gamedata.txt only as temporary offline boot data until replaced by a thinner baked profile
+
+REMOVED / DISABLED
+- RecoveredOriginal baked GLES Shader/*.asset (moved to LevelMakerWork/DisabledBakedShaders_*)
+- Play path dependency on 5192 (DL_LevelMakerOfflineBootstrap)

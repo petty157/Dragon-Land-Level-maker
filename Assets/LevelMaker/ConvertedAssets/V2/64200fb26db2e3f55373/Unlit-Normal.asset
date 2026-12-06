@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!48 &4800000
+Shader:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_Name: Unlit-Normal
+  m_Script: "Shader \"Unlit/Texture\" {\nProperties {\n _MainTex (\"Base (RGB)\", 2D) = \"white\" { }\n}\nSubShader { \n LOD 100\n Tags { \"RenderType\"=\"Opaque\" }\n Pass {\n  Tags { \"RenderType\"=\"Opaque\" }\n  GpuProgramID 35353\nProgram \"vp\" {\nSubProgram \"gles \" {\n\"!!GLES\n#version 100\n\n#ifdef VERTEX\nattribute vec4 _glesVertex;\nattribute vec4 _glesMultiTexCoord0;\nuniform highp mat4 glstate_matrix_mvp;\nuniform highp vec4 _MainTex_ST;\nvarying mediump vec2 xlv_TEXCOORD0;\nvoid main ()\n{\n  mediump vec2 tmpvar_1;\n  tmpvar_1 = ((_glesMultiTexCoord0.xy * _MainTex_ST.xy) + _MainTex_ST.zw);\n  gl_Position = (glstate_matrix_mvp * _glesVertex);\n  xlv_TEXCOORD0 = tmpvar_1;\n}\n\n\n#endif\n#ifdef FRAGMENT\nuniform sampler2D _MainTex;\nvarying mediump vec2 xlv_TEXCOORD0;\nvoid main ()\n{\n  lowp vec4 col_1;\n  col_1.xyz = texture2D (_MainTex, xlv_TEXCOORD0).xyz;\n  col_1.w = 1.0;\n  gl_FragData[0] = col_1;\n}\n\n\n#endif\n\"\n}\nSubProgram \"gles \" {\nKeywords { \"FOG_LINEAR\" }\n\"!!GLES\n#version 100\n\n#ifdef VERTEX\nattribute vec4 _glesVertex;\nattribute vec4 _glesMultiTexCoord0;\nuniform highp mat4 glstate_matrix_mvp;\nuniform highp vec4 unity_FogParams;\nuniform highp vec4 _MainTex_ST;\nvarying mediump vec2 xlv_TEXCOORD0;\nvarying highp float xlv_TEXCOORD1;\nvoid main ()\n{\n  highp vec4 tmpvar_1;\n  mediump vec2 tmpvar_2;\n  tmpvar_1 = (glstate_matrix_mvp * _glesVertex);\n  tmpvar_2 = ((_glesMultiTexCoord0.xy * _MainTex_ST.xy) + _MainTex_ST.zw);\n  gl_Position = tmpvar_1;\n  xlv_TEXCOORD0 = tmpvar_2;\n  xlv_TEXCOORD1 = ((tmpvar_1.z * unity_FogParams.z) + unity_FogParams.w);\n}\n\n\n#endif\n#ifdef FRAGMENT\nuniform lowp vec4 unity_FogColor;\nuniform sampler2D _MainTex;\nvarying mediump vec2 xlv_TEXCOORD0;\nvarying highp float xlv_TEXCOORD1;\nvoid main ()\n{\n  lowp vec4 col_1;\n  highp float tmpvar_2;\n  tmpvar_2 = clamp (xlv_TEXCOORD1, 0.0, 1.0);\n  col_1.xyz = mix (unity_FogColor.xyz, texture2D (_MainTex, xlv_TEXCOORD0).xyz, vec3(tmpvar_2));\n  col_1.w = 1.0;\n  gl_FragData[0] = col_1;\n}\n\n\n#endif\n\"\n}\n}\nProgram \"fp\" {\nSubProgram \"gles \" {\n\"!!GLES\"\n}\nSubProgram \"gles \" {\nKeywords { \"FOG_LINEAR\" }\n\"!!GLES\"\n}\n}\n }\n}\n}"
+  m_PathName:
+  decompressedSize: 0
+  m_SubProgramBlob:
+  m_Dependencies: []
+  m_ShaderIsBaked: 1
+  errors: []
+  m_DefaultTextures: {}
+  m_CompileInfo:
+    m_Snippets: {}
+    m_MeshComponentsFromSnippets: 0
+    m_HasSurfaceShaders: 0
+    m_HasFixedFunctionShaders: 0

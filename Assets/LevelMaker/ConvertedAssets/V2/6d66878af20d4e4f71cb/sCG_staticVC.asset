@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!48 &4800000
+Shader:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_Name: sCG_staticVC
+  m_Script: "Shader \"socialPointCG/sCG_staticVC\" {\nProperties {\n _Overbright (\"Overbright\", Float) = 2\n _DF (\"Diffuse map\", 2D) = \"white\" { }\n}\nSubShader { \n Tags { \"QUEUE\"=\"Geometry\" }\n Pass {\n  Tags { \"QUEUE\"=\"Geometry\" }\n  GpuProgramID 26940\nProgram \"vp\" {\nSubProgram \"gles \" {\n\"!!GLES\n#version 100\n\n#ifdef VERTEX\nattribute vec4 _glesVertex;\nattribute vec4 _glesColor;\nattribute vec4 _glesMultiTexCoord0;\nuniform highp mat4 glstate_matrix_mvp;\nvarying highp vec2 xlv_TEXCOORD0;\nvarying highp vec4 xlv_COLOR;\nvoid main ()\n{\n  lowp vec4 tmpvar_1;\n  tmpvar_1 = _glesColor;\n  highp vec4 tmpvar_2;\n  tmpvar_2 = tmpvar_1;\n  gl_Position = (glstate_matrix_mvp * _glesVertex);\n  xlv_TEXCOORD0 = _glesMultiTexCoord0.xy;\n  xlv_COLOR = tmpvar_2;\n}\n\n\n#endif\n#ifdef FRAGMENT\nuniform sampler2D _DF;\nuniform highp float _Overbright;\nvarying highp vec2 xlv_TEXCOORD0;\nvarying highp vec4 xlv_COLOR;\nvoid main ()\n{\n  mediump vec4 tmpvar_1;\n  mediump vec3 Complete_2;\n  mediump vec4 DF_3;\n  lowp vec4 tmpvar_4;\n  tmpvar_4 = texture2D (_DF, xlv_TEXCOORD0);\n  DF_3 = tmpvar_4;\n  highp vec3 tmpvar_5;\n  tmpvar_5 = ((DF_3.xyz * xlv_COLOR.xyz) * _Overbright);\n  Complete_2 = tmpvar_5;\n  highp vec4 tmpvar_6;\n  tmpvar_6.xyz = Complete_2;\n  tmpvar_6.w = (DF_3.w * xlv_COLOR.w);\n  tmpvar_1 = tmpvar_6;\n  gl_FragData[0] = tmpvar_1;\n}\n\n\n#endif\n\"\n}\n}\nProgram \"fp\" {\nSubProgram \"gles \" {\n\"!!GLES\"\n}\n}\n }\n}\nFallback \"Diffuse\"\n}"
+  m_PathName:
+  decompressedSize: 0
+  m_SubProgramBlob:
+  m_Dependencies:
+  - {fileID: 7, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 6, guid: 0000000000000000f000000000000000, type: 0}
+  m_ShaderIsBaked: 1
+  errors: []
+  m_DefaultTextures: {}
+  m_CompileInfo:
+    m_Snippets: {}
+    m_MeshComponentsFromSnippets: 0
+    m_HasSurfaceShaders: 0
+    m_HasFixedFunctionShaders: 0

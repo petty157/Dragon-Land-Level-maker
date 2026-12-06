@@ -1,0 +1,220 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_Name: native
+  m_Shader: {fileID: 46, guid: 0000000000000000f000000000000000, type: 0}
+  m_ShaderKeywords: _ALPHAPREMULTIPLY_ON
+  m_LightmapFlags: 5
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 3000
+  stringTagMap:
+    RenderType: Transparent
+  disabledShaderPasses: []
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BumpMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailAlbedoMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailNormalMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _EmissionMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: 2a38161b2a360b69483767d2eda751aa, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MetallicGlossMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OcclusionMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ParallaxMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Floats:
+    - _AlphaTestRef: 0.5
+    - _Amplitude: 0.33928573
+    - _Angle: 0.46428573
+    - _BumpScale: 1
+    - _Cutoff: 0.27
+    - _DetailNormalMapScale: 1
+    - _DstBlend: 10
+    - _EmissionScaleUI: 0
+    - _Gloss: 0.5
+    - _GlossMapScale: 1
+    - _Glossiness: 0.48
+    - _GlossyReflections: 1
+    - _Lightmapping: 1
+    - _Metallic: 0.5
+    - _Mode: 3
+    - _OcclusionStrength: 1
+    - _Parallax: 0.02
+    - _Phase: 1
+    - _Size: 25
+    - _SmoothnessTextureChannel: 0
+    - _SpecularHighlights: 1
+    - _SrcBlend: 1
+    - _UVSec: 1
+    - _Wavelength: 0.17857142
+    - _ZWrite: 0
+    m_Colors:
+    - _Color: {r: 1, g: 0.43448272, b: 0, a: 0.434}
+    - _Color1: {r: 0.67910445, g: 0.67910445, b: 0.67910445, a: 1}
+    - _Color2: {r: 0.14179105, g: 0.14179105, b: 0.14179105, a: 1}
+    - _EmissionColor: {r: 0, g: 0, b: 0, a: 0}
+    - _EmissionColorUI: {r: 1, g: 1, b: 1, a: 1}
+    - _EmissionColorWithMapUI: {r: 1, g: 1, b: 1, a: 1}
+    - _Indicator: {r: 1, g: 0, b: 0, a: 1}
+    - _SpecularColor: {r: 0.2, g: 0.2, b: 0.2, a: 1}
+--- !u!43 &43905520671369266
+Mesh:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_Name: Spikes_Damage_Volume (4) mesh
+  serializedVersion: 8
+  m_SubMeshes:
+  - serializedVersion: 2
+    firstByte: 0
+    indexCount: 36
+    topology: 0
+    firstVertex: 0
+    vertexCount: 24
+    localAABB:
+      m_Center: {x: 2.9999928, y: 0.4999985, z: -3.0000052}
+      m_Extent: {x: 3.000002, y: 0.5000014, z: 3.0000048}
+  m_Shapes:
+    vertices: []
+    shapes: []
+    channels: []
+    fullWeights: []
+  m_BindPose: []
+  m_BoneNameHashes: 
+  m_RootBoneNameHash: 0
+  m_MeshCompression: 0
+  m_IsReadable: 1
+  m_KeepVertices: 1
+  m_KeepIndices: 1
+  m_IndexBuffer: 000001000200010003000200040005000600050007000600080009000a0009000b000a000c000d000e000d000f000e00100011001200110013001200140015001600150017001600
+  m_Skin: []
+  m_VertexData:
+    m_CurrentChannels: 155
+    m_VertexCount: 24
+    m_Channels:
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 12
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 24
+      format: 0
+      dimension: 2
+    - stream: 0
+      offset: 32
+      format: 0
+      dimension: 2
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 40
+      format: 0
+      dimension: 4
+    m_DataSize: 1344
+    _typelessdata: beff15b7956a88b5e4fa61b5472aa4b5fc1180b40000803f0000c040000000003547383f00c05d3f000080bffc76cdb2c92e9cb5000080bff5ffbf40024f6ab56660a5b5472aa4b5fc1180b40000803f000000000000000000803f3f00c05d3f000080bffc76cdb2c92e9cb5000080bf52a918b7fcff7f3f0eb48bb4472aa4b5fc1180b40000803f0000c0400000803f3547383f22f45e3f000080bffc76cdb2c92e9cb5000080bff5ffbf40feff7f3fef9f2eb5472aa4b5fc1180b40000803f000000000000803fff7f3f3f22f45e3f000080bffc76cdb2c92e9cb5000080bff5ffbf40024f6ab56660a5b50000803f50d5042bc1745c340000c0400000000000c0303f00c05d3f448766b425d6db330000803f000080bfdeffbf4050ce37b61500c0c00000803f50d5042bc1745c340000000000000000cbf8373f00c05d3f448766b425d6db330000803f000080bff5ffbf40feff7f3fef9f2eb50000803f50d5042bc1745c340000c0400000803f00c0303f22f45e3f448766b425d6db330000803f000080bfddffbf40dfff7f3f1300c0c00000803f50d5042bc1745c34000000000000803fcaf8373f22f45e3f448766b425d6db330000803f000080bfdeffbf4050ce37b61500c0c0472aa435fc118034000080bf0000c0400000000000c0303f8b425f3f0000803ffc76cd32c92e9c35000080bf694297b5c66f41b6f8ffbfc0472aa435fc118034000080bf0000000000000000cbf8373f8b425f3f0000803ffc76cd32c92e9c35000080bfddffbf40dfff7f3f1300c0c0472aa435fc118034000080bf0000c0400000803f00c0303fad76603f0000803ffc76cd32c92e9c35000080bf6c4297b5dcff7f3ffaffbfc0472aa435fc118034000080bf000000000000803fcaf8373fad76603f0000803ffc76cd32c92e9c35000080bf694297b5c66f41b6f8ffbfc0000080bf50d504abc1745cb40000c040000000003547383f8b425f3f4487663425d6dbb3000080bf000080bfbeff15b7956a88b5e4fa61b5000080bf50d504abc1745cb4000000000000000000803f3f8b425f3f4487663425d6dbb3000080bf000080bf6c4297b5dcff7f3ffaffbfc0000080bf50d504abc1745cb40000c0400000803f3547383fad76603f4487663425d6dbb3000080bf000080bf52a918b7fcff7f3f0eb48bb4000080bf50d504abc1745cb4000000000000803fff7f3f3fad76603f4487663425d6dbb3000080bf000080bf52a918b7fcff7f3f0eb48bb4597b7bb20000803fa505cab3000000000000c040ff7f3f3f17c5603f0000803ffc76cd32c92e9c35000080bff5ffbf40feff7f3fef9f2eb5597b7bb20000803fa505cab30000c0400000c040ff7f3f3fe2fd673f0000803ffc76cd32c92e9c35000080bf6c4297b5dcff7f3ffaffbfc0597b7bb20000803fa505cab300000000000000003547383f17c5603f0000803ffc76cd32c92e9c35000080bfddffbf40dfff7f3f1300c0c0597b7bb20000803fa505cab30000c040000000003447383fe2fd673f0000803ffc76cd32c92e9c35000080bf694297b5c66f41b6f8ffbfc0597b7b32000080bfa505ca330000c04000000000caf8373f17c5603f000080bffc76cdb2c92e9cb5000080bfdeffbf4050ce37b61500c0c0597b7b32000080bfa505ca330000000000000000cbf8373fe2fd673f000080bffc76cdb2c92e9cb5000080bfbeff15b7956a88b5e4fa61b5597b7b32000080bfa505ca330000c0400000c04000c0303f17c5603f000080bffc76cdb2c92e9cb5000080bff5ffbf40024f6ab56660a5b5597b7b32000080bfa505ca33000000000000c04000c0303fe2fd673f000080bffc76cdb2c92e9cb5000080bf
+  m_CompressedMesh:
+    m_Vertices:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UV:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Normals:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Tangents:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Weights:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_NormalSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_TangentSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_FloatColors:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_BoneIndices:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Triangles:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UVInfo: 0
+  m_LocalAABB:
+    m_Center: {x: 2.9999928, y: 0.4999985, z: -3.0000052}
+    m_Extent: {x: 3.000002, y: 0.5000014, z: 3.0000048}
+  m_MeshUsageFlags: 0
+  m_BakedConvexCollisionMesh: 
+  m_BakedTriangleCollisionMesh: 
+  m_MeshOptimized: 0

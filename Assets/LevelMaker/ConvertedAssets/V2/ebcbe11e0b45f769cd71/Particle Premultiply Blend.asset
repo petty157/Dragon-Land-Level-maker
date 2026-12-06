@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!48 &4800000
+Shader:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_Name: Particle Premultiply Blend
+  m_Script: "Shader \"Particles/Alpha Blended Premultiply\" {\nProperties {\n _MainTex (\"Particle Texture\", 2D) = \"white\" { }\n _InvFade (\"Soft Particles Factor\", Range(0.01,3)) = 1\n}\nSubShader { \n Tags { \"QUEUE\"=\"Transparent\" \"IGNOREPROJECTOR\"=\"true\" \"RenderType\"=\"Transparent\" }\n Pass {\n  Tags { \"QUEUE\"=\"Transparent\" \"IGNOREPROJECTOR\"=\"true\" \"RenderType\"=\"Transparent\" }\n  ZWrite Off\n  Cull Off\n  Blend One OneMinusSrcAlpha\n  ColorMask RGB\n  GpuProgramID 48937\nProgram \"vp\" {\nSubProgram \"gles \" {\nKeywords { \"SOFTPARTICLES_OFF\" }\n\"!!GLES\n#version 100\n\n#ifdef VERTEX\nattribute vec4 _glesVertex;\nattribute vec4 _glesColor;\nattribute vec4 _glesMultiTexCoord0;\nuniform highp mat4 glstate_matrix_mvp;\nuniform highp vec4 _MainTex_ST;\nvarying lowp vec4 xlv_COLOR;\nvarying highp vec2 xlv_TEXCOORD0;\nvoid main ()\n{\n  gl_Position = (glstate_matrix_mvp * _glesVertex);\n  xlv_COLOR = _glesColor;\n  xlv_TEXCOORD0 = ((_glesMultiTexCoord0.xy * _MainTex_ST.xy) + _MainTex_ST.zw);\n}\n\n\n#endif\n#ifdef FRAGMENT\nuniform sampler2D _MainTex;\nvarying lowp vec4 xlv_COLOR;\nvarying highp vec2 xlv_TEXCOORD0;\nvoid main ()\n{\n  lowp vec4 tmpvar_1;\n  tmpvar_1 = ((xlv_COLOR * texture2D (_MainTex, xlv_TEXCOORD0)) * xlv_COLOR.w);\n  gl_FragData[0] = tmpvar_1;\n}\n\n\n#endif\n\"\n}\nSubProgram \"gles \" {\nKeywords { \"SOFTPARTICLES_ON\" }\n\"!!GLES\n#version 100\n\n#ifdef VERTEX\nattribute vec4 _glesVertex;\nattribute vec4 _glesColor;\nattribute vec4 _glesMultiTexCoord0;\nuniform highp vec4 _ProjectionParams;\nuniform highp mat4 glstate_matrix_mvp;\nuniform highp mat4 glstate_matrix_modelview0;\nuniform highp vec4 _MainTex_ST;\nvarying lowp vec4 xlv_COLOR;\nvarying highp vec2 xlv_TEXCOORD0;\nvarying highp vec4 xlv_TEXCOORD1;\nvoid main ()\n{\n  highp vec4 tmpvar_1;\n  highp vec4 tmpvar_2;\n  tmpvar_1 = (glstate_matrix_mvp * _glesVertex);\n  highp vec4 o_3;\n  highp vec4 tmpvar_4;\n  tmpvar_4 = (tmpvar_1 * 0.5);\n  highp vec2 tmpvar_5;\n  tmpvar_5.x = tmpvar_4.x;\n  tmpvar_5.y = (tmpvar_4.y * _ProjectionParams.x);\n  o_3.xy = (tmpvar_5 + tmpvar_4.w);\n  o_3.zw = tmpvar_1.zw;\n  tmpvar_2.xyw = o_3.xyw;\n  tmpvar_2.z = -((glstate_matrix_modelview0 * _glesVertex).z);\n  gl_Position = tmpvar_1;\n  xlv_COLOR = _glesColor;\n  xlv_TEXCOORD0 = ((_glesMultiTexCoord0.xy * _MainTex_ST.xy) + _MainTex_ST.zw);\n  xlv_TEXCOORD1 = tmpvar_2;\n}\n\n\n#endif\n#ifdef FRAGMENT\nuniform highp vec4 _ZBufferParams;\nuniform sampler2D _MainTex;\nuniform highp sampler2D _CameraDepthTexture;\nuniform highp float _InvFade;\nvarying lowp vec4 xlv_COLOR;\nvarying highp vec2 xlv_TEXCOORD0;\nvarying highp vec4 xlv_TEXCOORD1;\nvoid main ()\n{\n  lowp vec4 tmpvar_1;\n  tmpvar_1.xyz = xlv_COLOR.xyz;\n  highp float tmpvar_2;\n  tmpvar_2 = clamp ((_InvFade * (\n    (1.0/(((_ZBufferParams.z * texture2DProj (_CameraDepthTexture, xlv_TEXCOORD1).x) + _ZBufferParams.w)))\n   - xlv_TEXCOORD1.z)), 0.0, 1.0);\n  tmpvar_1.w = (xlv_COLOR.w * tmpvar_2);\n  lowp vec4 tmpvar_3;\n  tmpvar_3 = ((tmpvar_1 * texture2D (_MainTex, xlv_TEXCOORD0)) * tmpvar_1.w);\n  gl_FragData[0] = tmpvar_3;\n}\n\n\n#endif\n\"\n}\n}\nProgram \"fp\" {\nSubProgram \"gles \" {\nKeywords { \"SOFTPARTICLES_OFF\" }\n\"!!GLES\"\n}\nSubProgram \"gles \" {\nKeywords { \"SOFTPARTICLES_ON\" }\n\"!!GLES\"\n}\n}\n }\n}\n}"
+  m_PathName:
+  decompressedSize: 0
+  m_SubProgramBlob:
+  m_Dependencies: []
+  m_ShaderIsBaked: 1
+  errors: []
+  m_DefaultTextures: {}
+  m_CompileInfo:
+    m_Snippets: {}
+    m_MeshComponentsFromSnippets: 0
+    m_HasSurfaceShaders: 0
+    m_HasFixedFunctionShaders: 0

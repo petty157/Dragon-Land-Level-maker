@@ -1,0 +1,90 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_Name: PRP_Platform_Blink_Diff_Blue
+  m_Shader: {fileID: 4800000, guid: fc897d97f44abf7bab1e3bc9563112d3, type: 3}
+  m_ShaderKeywords:
+  m_LightmapFlags: 5
+  m_CustomRenderQueue: 3000
+  stringTagMap: {}
+  m_SavedProperties:
+    serializedVersion: 2
+    m_TexEnvs:
+      data:
+        first:
+          name: _MainTex
+        second:
+          m_Texture: {fileID: 2800000, guid: e3df8b7a82d9436b341b24d427a69f05, type: 2}
+          m_Scale: {x: 1, y: 1}
+          m_Offset: {x: 0, y: 0}
+    m_Floats:
+      data:
+        first:
+          name: _Bias
+        second: 0
+      data:
+        first:
+          name: _BlinkingTimeOffsScale
+        second: 5
+      data:
+        first:
+          name: _Cutoff
+        second: 0.5
+      data:
+        first:
+          name: _FadeOutDistFar
+        second: 10000
+      data:
+        first:
+          name: _FadeOutDistNear
+        second: 10
+      data:
+        first:
+          name: _InvFade
+        second: 0.67964286
+      data:
+        first:
+          name: _MaxGrowSize
+        second: 2.5
+      data:
+        first:
+          name: _Multiplier
+        second: 1
+      data:
+        first:
+          name: _NoiseAmount
+        second: 0
+      data:
+        first:
+          name: _SizeGrowEndDist
+        second: 50
+      data:
+        first:
+          name: _SizeGrowStartDist
+        second: 5
+      data:
+        first:
+          name: _TimeOffDuration
+        second: 0
+      data:
+        first:
+          name: _TimeOnDuration
+        second: 2.34
+    m_Colors:
+      data:
+        first:
+          name: _Color
+        second: {r: 1, g: 1, b: 1, a: 1}
+      data:
+        first:
+          name: _EmisColor
+        second: {r: 0.2, g: 0.2, b: 0.2, a: 0}
+      data:
+        first:
+          name: _TintColor
+        second: {r: 1, g: 1, b: 1, a: 0.70980394}

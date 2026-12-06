@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!48 &4800000
+Shader:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_Name: sCG_fx_stencilShadow_MULTIPLY
+  m_Script: "Shader \"socialPointCG/sCG_fx_stencilShadow_MULTIPLY\" {\nProperties {\n _Color (\"Color\", Color) = (0.5,0.5,0.5,1)\n}\nSubShader { \n LOD 100\n Tags { \"QUEUE\"=\"AlphaTest+101\" \"IGNOREPROJECTOR\"=\"true\" \"RenderType\"=\"Transparent\" }\n Pass {\n  Name \"FRONTFACES_SIMPLESTENCIL_BIT1\"\n  Tags { \"QUEUE\"=\"AlphaTest+101\" \"IGNOREPROJECTOR\"=\"true\" \"RenderType\"=\"Transparent\" }\n  ZTest Less\n  ZWrite Off\n  Stencil {\n   Ref 1\n   ReadMask 1\n   WriteMask 1\n   Pass Replace\n   ZFail Zero\n  }\n  ColorMask 0\n  GpuProgramID 51996\nProgram \"vp\" {\nSubProgram \"gles \" {\nGpuProgramIndex 0\n}\n}\nProgram \"fp\" {\nSubProgram \"gles \" {\nGpuProgramIndex 1\n}\n}\n }\n Pass {\n  Name \"BACKFACES_SIMPLESTENCIL_BIT2_DRAW\"\n  Tags { \"QUEUE\"=\"AlphaTest+101\" \"IGNOREPROJECTOR\"=\"true\" \"RenderType\"=\"Transparent\" }\n  ZTest Greater\n  ZWrite Off\n  Cull Front\n  Stencil {\n   Ref 1\n   ReadMask 3\n   WriteMask 2\n   Comp Equal\n   Pass Invert\n  }\n  Blend DstColor Zero\n  GpuProgramID 72405\nProgram \"vp\" {\nSubProgram \"gles \" {\nGpuProgramIndex 2\n}\n}\nProgram \"fp\" {\nSubProgram \"gles \" {\nGpuProgramIndex 1\n}\n}\n }\n}\n}"
+  m_PathName:
+  decompressedSize: 724
+  m_SubProgramBlob: fe1303000000600100003c0100009c020000380000001c00000044010000a6c8020c05000100f06d0c0100002376657273696f6e203130300a0a236966646566205645525445580a6174747269627574652076656334205f676c65735665727465783b0a756e69666f726d206869676870206d61743420676c73746174655f6d61747269785f6d76703b0a766f6964206d61696e2028290a7b0a2020676c5f506f73697473003e3d2028340028202a6900d4293b0a7d0a0a0a23656e6469669f0085465241474d454e548500436c6f7770a4005f436f6c6f72780003d546726167446174615b305d203d2a00075f00130118011f012c01000444010c1c001f044401ad0f2a010f00b9006128312e302c20050013300a001f293c011e0f0100090b3800500000000000
+  m_Dependencies: []
+  m_ShaderIsBaked: 1
+  errors: []
+  m_DefaultTextures: {}
+  m_CompileInfo:
+    m_Snippets: {}
+    m_MeshComponentsFromSnippets: 0
+    m_HasSurfaceShaders: 0
+    m_HasFixedFunctionShaders: 0
